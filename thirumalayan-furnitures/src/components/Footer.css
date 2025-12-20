@@ -1,0 +1,152 @@
+/* Professional Footer - Black & Orange Theme */
+.footer-section {
+    background-color: #000000;
+    /* Pure Black */
+    color: #aeaeae;
+    /* Light Grey text */
+    padding-top: 80px;
+    font-family: var(--font-main);
+    position: relative;
+    overflow: hidden;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #222;
+    /* Dark border */
+}
+
+/* Col 1: Brand */
+.footer-logo {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: var(--primary-orange);
+    /* Orange Accent */
+}
+
+.footer-about {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 350px;
+}
+
+/* Col 2 & 3: Headings */
+.footer-col h4 {
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--primary-orange);
+    /* Orange Underline */
+    border-radius: 2px;
+}
+
+/* Links List */
+.links-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.links-col ul li {
+    margin-bottom: 15px;
+}
+
+.links-col ul li a {
+    color: #aeaeae;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: inline-block;
+}
+
+.links-col ul li a:hover {
+    color: var(--primary-orange);
+    /* Orange Hover */
+    padding-left: 5px;
+}
+
+/* Contact Info */
+.contact-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-col ul li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.contact-col .icon {
+    font-size: 1.2rem;
+    color: var(--primary-orange);
+    /* Orange Icons */
+    margin-right: 15px;
+    margin-top: 2px;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    padding: 25px 0;
+    display: flex;
+    flex-direction: column;
+    /* Stack them for better center alignment */
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+    gap: 10px;
+    /* Add space between items */
+    text-align: center;
+}
+
+.developed-by {
+    color: #aeaeae;
+}
+
+.dev-name {
+    color: white;
+    font-weight: 600;
+}
+
+.carpenter-link {
+    transition: color 0.3s ease;
+}
+
+.carpenter-link:hover {
+    color: var(--primary-orange) !important;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: left;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}

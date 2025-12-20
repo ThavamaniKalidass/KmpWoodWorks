@@ -1,0 +1,104 @@
+:root {
+  --primary-orange: #ff4e00;
+  /* More vibrant orange */
+  --primary-red: #c62828;
+  /* Deep red */
+  /* Reference Image Gradient: Dark Purple-Red (Left) -> Bright Red/Orange (Right/Top) */
+  --gradient-main: linear-gradient(90deg, #b71c1c 0%, #ff6f00 100%);
+  --gradient-hero: radial-gradient(circle at 80% 20%, #ff8f00 0%, #d32f2f 40%, #510a32 100%);
+  /* Radial blend for the spotlight effect */
+  --text-dark: #2c2c2c;
+  --text-light: #ffffff;
+  --bg-light: #f9f9f9;
+  --font-main: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  --radius-lg: 20px;
+  --radius-btn: 30px;
+  --shadow-card: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll from absolute shapes */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Sparkle/Texture Theme Utility */
+.sparkle-overlay {
+  position: relative;
+}
+
+.sparkle-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Rich Golden Sparkles + Bright White Glints */
+  background-image:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.9) 1.5px, transparent 1.5px),
+    radial-gradient(circle at center, rgba(255, 215, 0, 0.8) 2px, transparent 2px),
+    /* Gold */
+    radial-gradient(circle at center, rgba(255, 165, 0, 0.6) 2.5px, transparent 2.5px);
+  /* Orange-Gold */
+  background-size: 50px 50px, 35px 35px, 60px 60px;
+  background-position: 0 0, 15px 15px, 30px 30px;
+  opacity: 0.8;
+  /* Higher opacity for visibility */
+  z-index: 1;
+  /* Dark vignette for contrast */
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.3);
+  mix-blend-mode: overlay;
+  /* Blends nicely with the dark red/purple */
+  mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+  transition: opacity 1s ease-out, transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform;
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: none;
+}
