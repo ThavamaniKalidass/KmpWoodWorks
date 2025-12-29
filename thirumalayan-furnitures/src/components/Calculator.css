@@ -166,3 +166,29 @@
         opacity: 1;
     }
 }
+
+.span-two {
+    grid-column: span 2;
+}
+
+.display-screen-input {
+    background: #f1f1f1;
+    text-align: right;
+    padding: 15px;
+    font-size: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #ddd;
+    min-height: 50px;
+    width: 100%;
+    outline: none;
+    cursor: text;
+}
+
+.display-screen-input:focus {
+    border-color: var(--primary-orange);
+    background: #fff;
+}

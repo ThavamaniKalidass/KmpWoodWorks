@@ -23,17 +23,17 @@
 /* Adjust logo text for scrolled state if needed using .navbar.scrolled .brand-name */
 
 .brand-name {
-    font-family: 'Brush Script MT', cursive;
-    /* Fallback for script font */
-    font-size: 1.8rem;
-    font-weight: normal;
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
     color: white;
+    letter-spacing: 2px;
 }
 
 .brand-name .highlight-yellow {
     color: #ffcc00;
-    font-family: var(--font-main);
-    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
     text-transform: uppercase;
     font-size: 1rem;
     letter-spacing: 1px;
@@ -42,6 +42,14 @@
     /* Stack it or keep inline? Image shows inline-ish or stacked. */
     line-height: 0.8;
 }
+
+.logo-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+
 
 .nav-links {
     display: flex;
@@ -52,18 +60,21 @@
     font-size: 0.95rem;
     font-weight: 500;
     opacity: 0.9;
-    transition: opacity 0.3s;
+    transition: opacity 0.3s, background-color 0.3s;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 8px 16px;
+    border-radius: 20px;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
     opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 5px;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.25);
 }
 
 .call-btn {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.9);
     padding: 10px 20px;
     border-radius: 30px;
     display: flex;
@@ -75,7 +86,7 @@
 }
 
 .call-btn:hover {
-    background: rgba(0, 0, 0, 0.5);
+    background: #000;
 }
 
 /* Mobile Menu Styling */
@@ -195,8 +206,8 @@
     }
 
     .call-btn-mobile {
-        background: white;
-        color: var(--primary-red);
+        background: #111;
+        color: white;
         padding: 8px 15px;
         border-radius: 15px;
         font-weight: 600;

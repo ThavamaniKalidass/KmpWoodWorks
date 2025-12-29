@@ -9,7 +9,7 @@ const Footer = () => {
                 <div className="footer-content">
                     {/* Column 1: Brand & About */}
                     <div className="footer-col brand-col">
-                        <h3 className="footer-logo">Thirumalayan <span>Furnitures</span></h3>
+                        <h3 className="footer-logo">KMP <span>Wood Works</span></h3>
                         <p className="footer-about">
                             Crafting premium furniture with elegance and durability. We bring your dream interiors to life with our expert craftsmanship.
                         </p>
@@ -56,13 +56,13 @@ const Footer = () => {
                             <li>
                                 <span className="icon">✉</span>
                                 <div>
-                                    <span>info@thirumalayanfurnitures.com</span>
+                                    <span>thirumalayanfurnitures@gmail.com</span>
                                 </div>
                             </li>
                             <li>
                                 <span className="icon">📍</span>
                                 <div>
-                                    <span>1/23 - C Mullainagar, FirstStreet, Kattuparamakudi, Paramakudi - 623707</span>
+                                    <span>Paramakudi, Ramanathapuram Dist - 623707, Tamilnadu, India.</span>
                                 </div>
                             </li>
                         </ul>
@@ -72,10 +72,10 @@ const Footer = () => {
 
             {/* Bottom Bar */}
             <div className="footer-bottom">
-                <p>&copy; 2025 Thirumalayan Furnitures. All Rights Reserved.</p>
+                <p>&copy; 2025 KMP Wood Works. All Rights Reserved.</p>
                 <p className="developed-by">Developed By <span className="dev-name">Thavamani</span></p>
             </div>
-        </footer>
+        </footer >
     );
 };
 

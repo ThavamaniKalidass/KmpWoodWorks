@@ -68,3 +68,41 @@
     /* Force single column on very small screens */
   }
 }
+
+/* ===========================
+   Scroll Animation Classes
+   =========================== */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20vh);
+  visibility: hidden;
+  transition: opacity 1s ease-out, transform 1.2s ease-out;
+  will-change: opacity, visibility;
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+/* ===========================
+   Floating Animation
+   =========================== */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.floating-animate {
+  animation: float 4s ease-in-out infinite;
+}

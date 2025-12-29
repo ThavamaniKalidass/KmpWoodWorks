@@ -38,24 +38,27 @@ const Navbar = () => {
       <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="navbar-container">
           <div className="logo">
-            <h2 className="brand-name">Thirumalayan <span className="highlight-yellow">FURNITURES</span></h2>
+            <div className="logo-text-group">
+              <h2 className="brand-name">KMP <span className="highlight-yellow">Wood Works</span></h2>
+            </div>
           </div>
 
           <div className={`nav-links ${isOpen ? 'active' : ''}`}>
             <a href="#home" onClick={toggleMenu}>Home</a>
+            <a href="#about" onClick={toggleMenu}>About Us</a>
             <a href="#works" onClick={toggleMenu}>Our Work</a>
             <a href="#reviews" onClick={toggleMenu}>Customer Reviews</a>
             <a href="#contact-area" onClick={toggleMenu}>Contact Us</a>
             <a href="#calculator" onClick={toggleCalculator} className="calculator-link-mobile">Calculator 🧮</a>
             <div className="mobile-call-btn">
-              <a href="tel:+919345994347" className="call-btn-mobile">📞 Kalidass : +91 9345994347</a>
+              <a href="tel:+919345994347" className="call-btn-mobile">📞 Kalidass : +91 9345756831</a>
             </div>
           </div>
 
           <div className="nav-action desktop-only">
             <button onClick={toggleCalculator} className="calculator-btn">Calculator 🧮</button>
-            <a href="tel:+919345994347" className="call-btn">
-              📞 Kalidass : +91 9345994347
+            <a href="tel:+919345756831" className="call-btn">
+              📞 Kalidass : +91 9345756831
             </a>
           </div>
 

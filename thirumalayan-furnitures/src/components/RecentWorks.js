@@ -1,70 +1,88 @@
 import React, { useState, useEffect } from 'react';
+import { saveAs } from 'file-saver';
+
 import './RecentWorks.css';
 import w1 from '../assets/work1.jpg';
 import w2 from '../assets/work2.jpg';
 import w3 from '../assets/work3.jpg';
 import w4 from '../assets/work4.jpg';
+import w5 from '../assets/work5.jpg';
+import w6 from '../assets/work6.jpg';
 
 const RecentWorks = () => {
-    // Categories definition
-    const CATEGORIES = ["Modular Kitchen", "Interior Works", "Doors", "Window"];
+    const CATEGORIES = ["Modular Kitchen", "TV Showcase", "Cupboard", "Wood Door", "PVC Door", "Window"];
+    const [worksData, setWorksData] = useState({
+        "Modular Kitchen": [],
+        "Showcase": [],
+        "Cupboard": [],
+        "Wood Door": [],
+        "PVC Door": [],
+        "Window": []
+    });
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [isWorkerMode, setIsWorkerMode] = useState(false);
+    const [fullscreenImage, setFullscreenImage] = useState(null);
 
-    // Default structure for new user or reset
-    const initialData = {
-        "Modular Kitchen": [{ id: 1, src: w1, alt: 'Modular Kitchen' }],
-        "Interior Works": [
-            { id: 2, src: w2, alt: 'Interior Work 1' },
-            { id: 3, src: w4, alt: 'Interior Work 2' }
-        ],
-        "Doors": [],
-        "Window": [{ id: 4, src: w3, alt: 'Window Work' }]
+    // Fetch data from backend
+    const fetchWorks = async () => {
+        try {
+            const response = await fetch('http://10.38.103.34:5000/api/works');
+            if (response.ok) {
+                const data = await response.json();
+                setWorksData(data);
+            }
+        } catch (error) {
+            console.error('Error fetching works:', error);
+        }
     };
 
-    const [worksData, setWorksData] = useState(initialData);
-    const [selectedCategory, setSelectedCategory] = useState(null); // null = show category list
-    const [isWorkerMode, setIsWorkerMode] = useState(false);
-
-    // Load from localStorage on mount
     useEffect(() => {
-        const storedData = localStorage.getItem('thiruGalleryData_v2'); // New key for new structure
-        if (storedData) {
-            setWorksData(JSON.parse(storedData));
-        }
+        fetchWorks();
     }, []);
 
-    // Save to localStorage whenever data changes
-    useEffect(() => {
-        localStorage.setItem('thiruGalleryData_v2', JSON.stringify(worksData));
-    }, [worksData]);
-
-    const handleImageUpload = (e) => {
+    const handleImageUpload = async (e) => {
         const file = e.target.files[0];
         if (file && selectedCategory) {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                const newWork = {
-                    id: Date.now(),
-                    src: reader.result,
-                    alt: selectedCategory + ' Image'
-                };
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('category', selectedCategory);
 
-                setWorksData(prevData => ({
-                    ...prevData,
-                    [selectedCategory]: [...prevData[selectedCategory], newWork]
-                }));
-            };
-            reader.readAsDataURL(file);
+            try {
+                const response = await fetch('http://10.38.103.34:5000/api/works', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    fetchWorks(); // Refresh data
+                } else {
+                    alert('Failed to upload image.');
+                }
+            } catch (error) {
+                console.error('Error uploading image:', error);
+                alert('Error uploading image.');
+            }
         }
     };
 
-    const handleDelete = (id, e) => {
+    const handleDelete = async (id, e) => {
         e.stopPropagation();
         const confirmDelete = window.confirm("Are you sure you want to delete this image?");
         if (confirmDelete && selectedCategory) {
-            setWorksData(prevData => ({
-                ...prevData,
-                [selectedCategory]: prevData[selectedCategory].filter(work => work.id !== id)
-            }));
+            try {
+                const response = await fetch(`http://10.38.103.34:5000/api/works/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    fetchWorks(); // Refresh data
+                } else {
+                    alert('Failed to delete image.');
+                }
+            } catch (error) {
+                console.error('Error deleting image:', error);
+                alert('Error deleting image.');
+            }
         }
     };
 
@@ -83,6 +101,50 @@ const RecentWorks = () => {
         alert("Worker mode disabled.");
     };
 
+    const [showVisitorLog, setShowVisitorLog] = useState(false);
+    const [visitorLogs, setVisitorLogs] = useState([]);
+
+    const fetchVisitorLogs = async () => {
+        try {
+            const response = await fetch('http://10.38.103.34:5000/api/admin/visits');
+            if (response.ok) {
+                const data = await response.json();
+                setVisitorLogs(data);
+                setShowVisitorLog(true);
+            } else {
+                alert(`Server Error: ${response.status}`);
+            }
+        } catch (error) {
+            console.error('Error fetching logs:', error);
+            alert(`Failed to fetch logs: ${error.message}`);
+        }
+    };
+
+    const closeVisitorLog = () => setShowVisitorLog(false);
+
+    const handleDownload = async (imageUrl, e) => {
+        e.stopPropagation(); // Prevent opening modal if applicable
+        try {
+            const response = await fetch(imageUrl);
+            const blob = await response.blob();
+            const filename = imageUrl.split('/').pop();
+            saveAs(blob, filename);
+        } catch (error) {
+            console.error("Download failed", error);
+            alert("Failed to download image.");
+        }
+    };
+
+    const handleFullView = (imageUrl) => {
+        setFullscreenImage(imageUrl);
+    };
+
+    const closeFullView = () => {
+        setFullscreenImage(null);
+    };
+
+
+
     return (
         <section className="recent-works" id="works">
             <div className="section-header">
@@ -97,12 +159,12 @@ const RecentWorks = () => {
                     <div className="category-grid">
                         {CATEGORIES.map(cat => (
                             <div className="category-card" key={cat} onClick={() => setSelectedCategory(cat)}>
-                                <span className="category-icon">
-                                    {cat === "Modular Kitchen" && "🍳"}
-                                    {cat === "Interior Works" && "🛋"}
-                                    {cat === "Doors" && "🚪"}
-                                    {cat === "Window" && "🪟"}
-                                </span>
+                                {cat === "Modular Kitchen" && <img src={w1} alt="Modular Kitchen" className="category-image" />}
+                                {cat === "TV Showcase" && <img src={w2} alt="Showcase" className="category-image" />}
+                                {cat === "Cupboard" && <img src={w4} alt="Cupboard" className="category-image" />}
+                                {cat === "Wood Door" && <img src={w3} alt="Wood Door" className="category-image" />}
+                                {cat === "PVC Door" && <img src={w5} alt="PVC Door" className="category-image" />}
+                                {cat === "Window" && <img src={w6} alt="Window" className="category-image" />}
                                 <h3>{cat}</h3>
                                 <p>{worksData[cat]?.length || 0} items</p>
                             </div>
@@ -132,8 +194,15 @@ const RecentWorks = () => {
                     <div className="works-grid container">
                         {worksData[selectedCategory]?.length > 0 ? (
                             worksData[selectedCategory].map((work) => (
-                                <div className="work-item" key={work.id}>
+                                <div className="work-item" key={work.id} onClick={() => handleFullView(work.src)} style={{ cursor: 'pointer' }}>
                                     <img src={work.src} alt={work.alt} />
+                                    <button
+                                        className="download-icon-btn"
+                                        onClick={(e) => handleDownload(work.src, e)}
+                                        title="Download Image"
+                                    >
+                                        ⬇️
+                                    </button>
                                     {isWorkerMode && (
                                         <button
                                             className="delete-btn"
@@ -171,8 +240,62 @@ const RecentWorks = () => {
                             Logout 🔓
                         </button>
                     )}
+                    {isWorkerMode && (
+                        <button
+                            onClick={fetchVisitorLogs}
+                            style={{ marginLeft: '15px', background: '#333', color: 'white', border: 'none', padding: '5px 10px', borderRadius: '5px', cursor: 'pointer', fontSize: '0.8rem' }}
+                        >
+                            View Visitors 👁️
+                        </button>
+                    )}
                 </div>
             </div>
+            {/* Visitor Log Modal */}
+            {console.log(showVisitorLog)}
+            {showVisitorLog && (
+                <div className="visitor-log-overlay" onClick={closeVisitorLog}>
+                    <div className="visitor-log-modal" onClick={e => e.stopPropagation()}>
+                        <div className="log-header">
+                            <h3>Visitor History 🌍</h3>
+                            <button className="close-log-btn" onClick={closeVisitorLog}>&times;</button>
+                        </div>
+                        <div className="log-table-wrapper">
+                            <table className="log-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Location</th>
+                                        <th>Device</th>
+                                        <th>IP</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {visitorLogs.map(log => (
+                                        <tr key={log.id}>
+                                            <td>{new Date(log.visit_time).toLocaleString()}</td>
+                                            <td>{log.location}</td>
+                                            <td className="device-cell" title={log.device}>
+                                                {log.device.includes('Mobile') ? '📱 Mobile' : '💻 Desktop/Other'}
+                                            </td>
+                                            <td>{log.ip_address}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Fullscreen Image Modal */}
+            {fullscreenImage && (
+                <div className="fullscreen-overlay" onClick={closeFullView}>
+                    <div className="fullscreen-content" onClick={e => e.stopPropagation()}>
+                        <img src={fullscreenImage} alt="Full View" />
+                        <button className="close-fullscreen-btn" onClick={closeFullView}>&times;</button>
+                    </div>
+                </div>
+            )}
         </section>
     );
 };

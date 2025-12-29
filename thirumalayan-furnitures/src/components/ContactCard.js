@@ -18,11 +18,11 @@ const ContactCard = () => {
                     </div>
                     <div className="contact-row">
                         <span className="icon">✉</span>
-                        <span>info@thirumalayanfurnitures.com</span>
+                        <span>thirumalayanfurnitures@gmail.com</span>
                     </div>
                     <div className="contact-row">
                         <span className="icon">📍</span>
-                        <span>1/23 - C Mullainagar, FirstStreet, Kattuparamakudi<br />Paramakudi, Ramanathapurama Dist - 623707 </span>
+                        <span>Paramakudi, Ramanathapuram Dist - 623707<br />Tamilnadu, India.</span>
                     </div>
                 </div>
 
@@ -32,7 +32,7 @@ const ContactCard = () => {
                     </button>
                 ) : (
                     <div className="contact-options-container">
-                        <a href="mailto:info@thirumalayanfurnitures.com?subject=Inquiry from Website&body=Hello, I would like to know more about your furniture services." className="btn btn-option btn-email">
+                        <a href="mailto:thirumalayanfurnitures@gmail.com?subject=Inquiry from Website&body=Hello, I would like to know more about your furniture services." className="btn btn-option btn-email">
                             📧 Email
                         </a>
                         <a href="https://wa.me/919345756831?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener noreferrer" className="btn btn-option btn-whatsapp">

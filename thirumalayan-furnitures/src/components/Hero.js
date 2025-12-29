@@ -1,6 +1,6 @@
 import React from 'react';
 import './Hero.css';
-import heroImg from '../assets/hero.jpg';
+import heroImg from '../assets/carpenter_final.png';
 
 const Hero = () => {
     return (
@@ -11,7 +11,9 @@ const Hero = () => {
                         Crafting <span className="highlight-text">Comfort</span><br />
                         for <span className="highlight-text">Your Home</span>
                     </h1>
-                    <p className="hero-subtitle">Quality Furniture for Every Space</p>
+                    <p className="hero-subtitle">
+                        Quality Furniture for Every Space
+                    </p>
 
                     <div className="hero-cta">
                         <a href="#works" className="btn btn-primary">View Gallery</a>

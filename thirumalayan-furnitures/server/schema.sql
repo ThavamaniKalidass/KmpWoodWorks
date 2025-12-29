@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS furniture_db;
+USE furniture_db;
+
+CREATE TABLE IF NOT EXISTS recent_works (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    category VARCHAR(50) NOT NULL,
+    image_path VARCHAR(255) NOT NULL,
+    alt_text VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
