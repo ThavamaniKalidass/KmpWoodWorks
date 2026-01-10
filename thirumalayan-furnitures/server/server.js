@@ -23,6 +23,30 @@ app.use(requestIp.mw());
 const WHATSAPP_PHONE = '919345994347';
 const WHATSAPP_API_KEY = 'REPLACE_WITH_API_KEY'; // User to provide this
 
+// Simple Auth Configuration
+const ADMIN_PASSWORD = 'admin123';
+const AUTH_TOKEN = 'secure-admin-token-12345'; // In production, use JWT
+
+// Middleware to protect routes
+const authMiddleware = (req, res, next) => {
+    const token = req.headers['x-admin-token'];
+    if (token === AUTH_TOKEN) {
+        next();
+    } else {
+        res.status(401).json({ error: 'Unauthorized' });
+    }
+};
+
+// Admin Login Endpoint
+app.post('/api/login', (req, res) => {
+    const { password } = req.body;
+    if (password === ADMIN_PASSWORD) {
+        res.json({ success: true, token: AUTH_TOKEN });
+    } else {
+        res.status(401).json({ error: 'Invalid password' });
+    }
+});
+
 // API to track visit
 app.post('/api/track-visit', async (req, res) => {
     try {
@@ -37,7 +61,7 @@ app.post('/api/track-visit', async (req, res) => {
             location = `${geo.city || ''}, ${geo.country || ''}`;
         }
 
-        const device = req.headers['user-agent'] || 'Unknown';
+        const device = (req.headers['user-agent'] || 'Unknown').substring(0, 250);
 
         await db.query(
             'INSERT INTO visitor_logs (ip_address, location, device) VALUES (?, ?, ?)',
@@ -100,18 +124,26 @@ app.get('/api/works', async (req, res) => {
         // Group by category
         const worksData = {
             "Modular Kitchen": [],
-            "Showcase": [],
+            "TV Showcase": [],
             "Cupboard": [],
             "Wood Door": [],
-            "PVC Door": [],
-            "Window": []
+            "Wood Window": [],
+            "PVC Works": [],
+            "Aluminium Works": []
         };
 
         rows.forEach(work => {
-            if (worksData[work.category]) {
-                worksData[work.category].push({
+            let category = work.category;
+            // Map legacy categories if necessary
+            // if (category === "Wood Works") category = "Wood Door"; // REMOVED Fallback
+            if (category === "Showcase") category = "TV Showcase";
+            if (category === "PVC Door") category = "PVC Works";
+            if (category === "Window") category = "Aluminium Works";
+
+            if (worksData[category]) {
+                worksData[category].push({
                     id: work.id,
-                    src: `http://10.38.103.34:${PORT}/uploads/${path.basename(work.image_path)}`,
+                    src: `${req.protocol}://${req.get('host')}/uploads/${path.basename(work.image_path)}`,
                     alt: work.alt_text || work.category
                 });
             }
@@ -125,7 +157,7 @@ app.get('/api/works', async (req, res) => {
 });
 
 // Add new work
-app.post('/api/works', upload.single('image'), async (req, res) => {
+app.post('/api/works', authMiddleware, upload.single('image'), async (req, res) => {
     try {
         const { category } = req.body;
         const imagePath = req.file ? req.file.path : null;
@@ -139,7 +171,7 @@ app.post('/api/works', upload.single('image'), async (req, res) => {
             [category, imagePath, category + ' Image']
         );
 
-        res.json({ success: true, id: result.insertId, src: `http://10.38.103.34:${PORT}/uploads/${path.basename(imagePath)}` });
+        res.json({ success: true, id: result.insertId, src: `${req.protocol}://${req.get('host')}/uploads/${path.basename(imagePath)}` });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Database error' });
@@ -147,7 +179,7 @@ app.post('/api/works', upload.single('image'), async (req, res) => {
 });
 
 // Delete work
-app.delete('/api/works/:id', async (req, res) => {
+app.delete('/api/works/:id', authMiddleware, async (req, res) => {
     try {
         const { id } = req.params;
 

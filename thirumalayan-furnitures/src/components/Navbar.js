@@ -48,7 +48,7 @@ const Navbar = () => {
             <a href="#about" onClick={toggleMenu}>About Us</a>
             <a href="#works" onClick={toggleMenu}>Our Work</a>
             <a href="#reviews" onClick={toggleMenu}>Customer Reviews</a>
-            <a href="#contact-area" onClick={toggleMenu}>Contact Us</a>
+            <a href="#contact-details" onClick={toggleMenu}>Contact Us</a>
             <a href="#calculator" onClick={toggleCalculator} className="calculator-link-mobile">Calculator 🧮</a>
             <div className="mobile-call-btn">
               <a href="tel:+919345994347" className="call-btn-mobile">📞 Kalidass : +91 9345756831</a>
